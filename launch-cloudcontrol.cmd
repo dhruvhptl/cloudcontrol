@@ -1,7 +1,20 @@
 @echo off
-cd /d "%~dp0"
-set "CLOUDCONTROL_PYTHON=python"
+setlocal
+cd /d "%~dp0" || exit /b 1
 set "PYTHONUTF8=1"
-if exist "%ProgramData%\anaconda3\python.exe" set "CLOUDCONTROL_PYTHON=%ProgramData%\anaconda3\python.exe"
-"%CLOUDCONTROL_PYTHON%" -B server.py --port 8767 --qr auto --desktop-setup
+if not exist ".venv\cloudcontrol-ready" goto setup
+if not exist ".venv\Scripts\python.exe" goto setup
+goto launch
+
+:setup
+call ".\setup-cloudcontrol.cmd" --no-pause
+if errorlevel 1 (
+    pause
+    exit /b 1
+)
+
+:launch
+".venv\Scripts\python.exe" -B server.py --port 8767 --qr auto --desktop-setup
+set "SERVER_EXIT_CODE=%ERRORLEVEL%"
 pause
+exit /b %SERVER_EXIT_CODE%
