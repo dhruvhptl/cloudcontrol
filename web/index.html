@@ -1,0 +1,119 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161822">
+  <title>CloudControl</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/remote.js" defer></script>
+</head>
+<body>
+  <main class="remote">
+    <header class="top">
+      <div class="wordmark"><span class="brand-mark" aria-hidden="true">◈</span> CloudControl</div>
+      <button id="settings-open" class="icon-button" type="button" aria-label="Settings" hidden>⚙</button>
+    </header>
+    <section id="pairing">
+      <h1>Connect your phone</h1>
+      <p>Use the pairing code shown on the computer. Connect both devices to the same private Wi-Fi.</p>
+      <form id="pair-form">
+        <label for="pair-code">Pairing code</label>
+        <input id="pair-code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
+        <button class="primary" type="submit">Connect</button>
+      </form>
+    </section>
+    <section id="controls" hidden>
+      <div class="connection"><span class="device-dot"></span><span id="target-label">Connected</span></div>
+      <div class="view-stack">
+        <section class="view trackpad-view" id="mouse-view" aria-labelledby="mouse-heading">
+          <div class="view-heading"><h1 id="mouse-heading">Trackpad</h1><button type="button" class="quiet" data-action="find_cursor">Find cursor</button></div>
+          <div class="key-row mouse-buttons" aria-label="Mouse controls">
+            <button type="button" data-click="left">Left click</button>
+            <button type="button" data-click="right">Right click</button>
+          </div>
+          <div id="trackpad" tabindex="0" aria-label="Trackpad" aria-describedby="trackpad-hint">
+            <span class="pad-target" aria-hidden="true">✛</span>
+            <span id="trackpad-hint">Slide to move · Two fingers to scroll or pinch</span>
+          </div>
+        </section>
+        <section class="view" id="keyboard-view" aria-labelledby="keyboard-heading" hidden>
+          <div class="view-heading"><h1 id="keyboard-heading">Keyboard</h1></div>
+          <p class="hint" id="keyboard-target" aria-live="polite" hidden></p>
+          <form id="keyboard-form">
+            <label for="keyboard-text" class="visually-hidden">Text to send to the focused app</label>
+            <div class="search-row">
+              <button type="button" id="keyboard-mic" class="icon-button mic" aria-label="Dictate into the selected field">🎙</button>
+              <input id="keyboard-text" placeholder="Type live on the computer" maxlength="300" enterkeyhint="enter">
+              <button id="keyboard-send" class="primary" type="submit">Enter</button>
+            </div>
+          </form>
+          <div class="key-row" aria-label="Keyboard shortcuts">
+            <button type="button" data-key="tab">Tab</button><button type="button" data-key="backspace">⌫</button>
+            <button type="button" data-key="escape">Esc</button>
+          </div>
+          <div class="key-row" aria-label="Arrow keys">
+            <button type="button" data-key="left" aria-label="Left">←</button><button type="button" data-key="up" aria-label="Up">↑</button>
+            <button type="button" data-key="down" aria-label="Down">↓</button><button type="button" data-key="right" aria-label="Right">→</button>
+          </div>
+          <button type="button" data-key="address">Focus browser address bar</button>
+        </section>
+        <section class="view media-view" id="media-view" aria-labelledby="media-heading" hidden>
+          <div class="view-heading"><h1 id="media-heading">Media</h1><span id="active-window"></span></div>
+          <form id="voice-form">
+            <label for="voice-input" class="visually-hidden">Voice or text command</label>
+            <div class="search-row voice-row"><button type="button" id="microphone" class="icon-button mic" aria-label="Dictate a command">🎙</button><input id="voice-input" placeholder="Play a jazz playlist…" maxlength="500" required><button class="primary" type="submit">Run</button></div>
+          </form>
+          <form id="search-form">
+            <label for="query" class="visually-hidden">Search YouTube</label>
+            <div class="search-row"><input id="query" type="search" placeholder="Search YouTube" maxlength="300" required><button type="submit">Search</button><button type="button" id="play-search">Play</button></div>
+          </form>
+          <form id="address-form">
+            <label for="address" class="visually-hidden">Website address</label>
+            <div class="search-row"><input id="address" placeholder="Website address" inputmode="url" autocapitalize="off" spellcheck="false" required maxlength="1500"><button type="submit">Open</button></div>
+          </form>
+          <div class="key-row" aria-label="Browser controls">
+            <button type="button" data-action="back">Back</button><button type="button" data-action="youtube">YouTube</button><button type="button" data-action="fullscreen">Fullscreen</button>
+          </div>
+          <div class="key-row" aria-label="Playback">
+            <button type="button" data-action="rewind" aria-label="Rewind ten seconds">−10s</button>
+            <button type="button" data-action="play" aria-label="Play or pause">▶ / Ⅱ</button>
+            <button type="button" data-action="forward" aria-label="Forward ten seconds">+10s</button>
+          </div>
+          <div class="key-row" aria-label="Volume">
+            <button type="button" data-action="volume_down" aria-label="Volume down">−</button><button type="button" data-action="mute">Mute</button><button type="button" data-action="volume_up" aria-label="Volume up">+</button>
+          </div>
+          <output id="voice-feedback" aria-live="polite"></output>
+          <div class="agent-progress" id="agent-progress" hidden><span id="agent-status" aria-live="polite"></span><button id="agent-stop">Stop</button></div>
+        </section>
+      </div>
+      <output id="input-feedback" aria-live="polite"></output>
+      <nav class="mode-switch" aria-label="Controller mode">
+        <button type="button" data-view="mouse-view" aria-pressed="true">Trackpad</button>
+        <button type="button" data-view="keyboard-view" aria-pressed="false">Keyboard</button>
+        <button type="button" data-view="media-view" aria-pressed="false">Media</button>
+      </nav>
+    </section>
+    <output id="status" aria-live="polite"></output>
+    <dialog id="settings" aria-labelledby="settings-heading">
+      <div class="view-heading"><h2 id="settings-heading">Settings</h2><form method="dialog"><button class="quiet">Done</button></form></div>
+      <label for="display">Target display</label>
+      <select id="display"></select>
+      <details id="model-setup" hidden>
+        <summary>AI model setup</summary>
+        <form id="model-form">
+          <label for="provider">Provider</label>
+          <select id="provider"><option value="openrouter">OpenRouter</option><option value="local">Local Ollama</option></select>
+          <label for="model-id">Model ID</label>
+          <input id="model-id" value="~google/gemini-flash-latest" required>
+          <div id="key-field"><label for="model-key">OpenRouter API key</label><input id="model-key" type="password" autocomplete="off" spellcheck="false"></div>
+          <button class="primary" type="submit">Enable AI</button>
+          <p class="hint">Model tasks share screenshots with the selected provider.</p>
+          <output id="model-feedback" aria-live="polite"></output>
+        </form>
+      </details>
+      <button id="disconnect" type="button">Disconnect</button>
+    </dialog>
+  </main>
+</body>
+</html>

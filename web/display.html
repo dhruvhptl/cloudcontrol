@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudControl · Connect your phone</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { display: grid; place-items: center; padding: 3rem; min-height: 100vh; }
+    .display-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4rem; width: min(100%, 1000px); }
+    .display-card h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); margin: 0.8rem 0 1rem; }
+    .display-card p { font-size: 1.2rem; }
+    .display-qr { background: #fff; width: min(37vw, 320px); padding: 14px; border-radius: 20px; }
+    .display-qr img { display: block; width: 100%; image-rendering: pixelated; }
+    .display-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.5rem; }
+    .display-actions a { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid var(--border); border-radius: 14px; color: inherit; text-decoration: none; font-weight: 600; }
+    .display-actions a:first-child { background: var(--accent); color: #16352d; }
+    .display-address { overflow-wrap: anywhere; }
+    @media (max-width: 700px) { body { padding: 2rem; } .display-card { grid-template-columns: 1fr; gap: 1.5rem; } .display-qr { width: 250px; } }
+  </style>
+</head>
+<body>
+  <main class="display-card">
+    <div>
+      <div class="top"><div><span class="brand-mark" aria-hidden="true">◉</span> CloudControl</div></div>
+      <h1>This browser is your TV.</h1>
+      <p>Scan with your phone, then say “Play jazz music on YouTube” or use the remote buttons.</p>
+      <p class="display-address">{{PHONE_URL}}<br>Pairing code: <strong>{{PAIR_CODE}}</strong></p>
+      <div class="display-actions"><a href="https://www.youtube.com/">Open YouTube</a><a href="{{SETUP_URL}}">AI model setup</a></div>
+    </div>
+    {{QR_CONTENT}}
+  </main>
+</body>
+</html>
